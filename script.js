@@ -405,9 +405,11 @@
     const slides     = document.querySelectorAll('.slide');
     const dotsEl     = document.getElementById('heroDots');
     const progressEl = document.getElementById('heroProgress');
+    const pauseBtn   = document.getElementById('heroPause');
     let   curSlide   = 0;
     let   slideTimer = null;
-    const SLIDE_DELAY = 6000;
+    const SLIDE_DELAY = 10000;
+    let   autoplay   = true;
 
     slides.forEach((_, i) => {
       const dot = document.createElement('button');
@@ -419,8 +421,14 @@
       dotsEl.appendChild(dot);
     });
 
+    function updatePauseBtn() {
+      pauseBtn.textContent = autoplay ? 'Jeda' : 'Main';
+      pauseBtn.setAttribute('aria-label', autoplay ? 'Jeda tayangan slide' : 'Lanjutkan tayangan slide');
+    }
+
     function startSlideTimer() {
       clearTimeout(slideTimer);
+      if (!autoplay) return;
       slideTimer = setTimeout(() => goSlide(curSlide + 1), SLIDE_DELAY);
     }
 
@@ -434,13 +442,26 @@
       dotsEl.children[curSlide].classList.add('on');
       dotsEl.children[curSlide].setAttribute('aria-current', 'true');
 
-      progressEl.classList.remove('run');
+      progressEl.classList.remove('run', 'paused');
       void progressEl.offsetWidth;
       progressEl.style.width = '0%';
       progressEl.classList.add('run');
+      if (!autoplay) progressEl.classList.add('paused');
 
       startSlideTimer();
     }
+
+    pauseBtn.addEventListener('click', () => {
+      autoplay = !autoplay;
+      updatePauseBtn();
+
+      if (autoplay) {
+        goSlide(curSlide);
+      } else {
+        clearTimeout(slideTimer);
+        progressEl.classList.add('paused');
+      }
+    });
 
     document.getElementById('heroPrev').addEventListener('click', () => goSlide(curSlide - 1));
     document.getElementById('heroNext').addEventListener('click', () => goSlide(curSlide + 1));
@@ -455,6 +476,7 @@
       if (Math.abs(diff) > 50) goSlide(curSlide + (diff > 0 ? 1 : -1));
     }, { passive: true });
 
+    updatePauseBtn();
     goSlide(0);
 
 
@@ -543,7 +565,7 @@
     }, { passive: true });
 
     scrollTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      smoothScrollTo(0, 800);
     });
 
 
@@ -611,24 +633,67 @@
 
 
     // =============================================================
-    // SMOOTH SCROLL untuk semua link anchor (#)
+    // SMOOTH SCROLL (requestAnimationFrame easeInOutCubic)
     // =============================================================
 
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (!href || href === '#') return;
+    let scrollAnimId = null;
 
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          const offset = 76;
-          window.scrollTo({
-            top: target.getBoundingClientRect().top + window.pageYOffset - offset,
-            behavior: 'smooth',
-          });
+    function cancelScrollAnim() {
+      if (scrollAnimId !== null) {
+        cancelAnimationFrame(scrollAnimId);
+        scrollAnimId = null;
+      }
+    }
+
+    ['wheel', 'touchstart', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, cancelScrollAnim, { passive: true });
+    });
+
+    function smoothScrollTo(targetY, duration = 850) {
+      cancelScrollAnim();
+
+      const startY = window.pageYOffset;
+      const maxY   = document.documentElement.scrollHeight - window.innerHeight;
+      const endY   = Math.max(0, Math.min(targetY, maxY));
+      const diff   = endY - startY;
+
+      if (Math.abs(diff) < 2) return;
+
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed  = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased    = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        window.scrollTo(0, startY + diff * eased);
+
+        if (progress < 1) {
+          scrollAnimId = requestAnimationFrame(step);
+        } else {
+          scrollAnimId = null;
         }
-      });
+      }
+
+      scrollAnimId = requestAnimationFrame(step);
+    }
+
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = 72;
+        const destY  = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        smoothScrollTo(destY, 850);
+      }
     });
 
 
