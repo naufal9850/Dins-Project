@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#15281F">
+  <meta name="description" content="Catatan edu-farming rumahan dari Subang: aquaponik, budidaya ikan, dan peternakan ayam di halaman sendiri.">
+  <title>Dins Project | Edu-farming rumahan di Subang</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="icon" href="assets/images.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Lompat ke konten</a>
+
+  <!-- ============================================================
+       HEADER (3-zone editorial bar ala Palomar)
+  ============================================================ -->
+  <header class="site-header">
+    <nav class="nav hero-mode" id="mainNav" aria-label="Navigasi utama">
+      <div class="container nav-inner">
+
+        <div class="nav-links">
+          <a href="#programs">Program</a>
+          <a href="#tentang">Tentang</a>
+          <a href="#cara-mulai">Cara Mulai</a>
+          <a href="#tips">Tips</a>
+        </div>
+
+        <a href="#hero" class="nav-logo">
+          <span class="nav-logo-icon"><img src="assets/images.jpg" alt="" width="225" height="204"></span>
+          <span class="nav-logo-text">
+            <strong>Dins Project</strong>
+          </span>
+        </a>
+
+        <div class="nav-actions">
+          <a href="#kontak" class="nav-cta">Hubungi Kami</a>
+          <button class="nav-burger" id="burger" type="button"
+                  aria-label="Buka menu" aria-controls="mobMenu" aria-expanded="false">
+            <span class="burger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+            <span class="burger-label">Menu</span>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mob-menu" id="mobMenu" aria-hidden="true">
+    <a href="#programs"><span class="mob-num">01</span> Program</a>
+    <a href="#tentang"><span class="mob-num">02</span> Tentang</a>
+    <a href="#cara-mulai"><span class="mob-num">03</span> Cara Mulai</a>
+    <a href="#tips"><span class="mob-num">04</span> Tips</a>
+    <a href="#kontak"><span class="mob-num">05</span> Kontak</a>
+    <p class="mob-note">Dins Project, Subang, Jawa Barat</p>
+  </div>
+
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO (Atmospheric split-fade editorial)
+    ============================================================ -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Sorotan dari Dins Project">
+
+      <h1 class="sr-only">Dins Project, edu-farming rumahan untuk ketahanan pangan keluarga</h1>
+
+      <!-- Slide 1 -->
+      <div class="slide active" role="group" aria-roledescription="slide" aria-label="1 dari 4">
+        <img class="slide-bg"
+             src="assets/WhatsApp Image 2026-05-25 at 19.05.36.jpeg"
+             alt="" width="1600" height="1185" fetchpriority="high">
+        <div class="slide-overlay" aria-hidden="true"></div>
+        <div class="slide-content">
+          <div class="container">
+            <div class="slide-copy">
+              <div class="slide-eyebrow">Ketahanan pangan keluarga</div>
+              <h2 class="slide-title">Satu sistem terpadu untuk pangan dari halaman <em>sendiri</em></h2>
+              <p class="slide-desc">
+                Aquaponik, kolam ikan, dan kandang ayam yang saling menopang.
+                Dimulai dari sudut rumah yang memang tersedia di Subang.
+              </p>
+              <div class="slide-btns">
+                <a href="#programs" class="btn-hp">
+                  Lihat program
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </a>
+                <a href="#tentang" class="btn-hg">Kenali kami</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-counter" aria-hidden="true"><b>01</b><small>Pangan</small></div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 dari 4">
+        <img class="slide-bg"
+             src="assets/WhatsApp Image 2026-05-25 at 19.18.22.jpeg"
+             alt="" width="1123" height="1600" loading="lazy" decoding="async">
+        <div class="slide-overlay" aria-hidden="true"></div>
+        <div class="slide-content">
+          <div class="container">
+            <div class="slide-copy">
+              <div class="slide-eyebrow">Apotek hidup</div>
+              <h2 class="slide-title">Herbal segar yang tumbuh tenang di <em>pot kecil</em></h2>
+              <p class="slide-desc">
+                Mint, jahe, dan kemangi tumbuh di wadah sempit. Dipetik secukupnya
+                untuk dapur, tanpa harus memanen habis.
+              </p>
+              <div class="slide-btns">
+                <a href="#tips" class="btn-hp">Baca tips herbal</a>
+                <a href="#kontak" class="btn-hg">Tanya dulu</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-counter" aria-hidden="true"><b>02</b><small>Herbal</small></div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 dari 4">
+        <img class="slide-bg"
+             src="assets/WhatsApp Image 2026-05-25 at 19.15.19.jpeg"
+             alt="" width="1200" height="900" loading="lazy" decoding="async">
+        <div class="slide-overlay" aria-hidden="true"></div>
+        <div class="slide-content">
+          <div class="container">
+            <div class="slide-copy">
+              <div class="slide-eyebrow">Dapur sehat</div>
+              <h2 class="slide-title">Sayur segar setiap pagi tanpa <em>perjalanan</em></h2>
+              <p class="slide-desc">
+                Selada, kangkung, dan cabai dipanen pagi, dimasak siang.
+                Jaraknya hanya beberapa langkah dari dapur.
+              </p>
+              <div class="slide-btns">
+                <a href="#cara-mulai" class="btn-hp">Cara mulai</a>
+                <a href="#tips" class="btn-hg">Baca tips</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-counter" aria-hidden="true"><b>03</b><small>Sayur</small></div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 dari 4">
+        <img class="slide-bg"
+             src="assets/WhatsApp Image 2026-05-25 at 19.18.06.jpeg"
+             alt="" width="1204" height="1600" loading="lazy" decoding="async">
+        <div class="slide-overlay" aria-hidden="true"></div>
+        <div class="slide-content">
+          <div class="container">
+            <div class="slide-copy">
+              <div class="slide-eyebrow">Buah organik</div>
+              <h2 class="slide-title">Panen buah manis langsung dari <em>teras</em></h2>
+              <p class="slide-desc">
+                Melon dan tanaman buah lain tumbuh di pot besar.
+                Satu tanaman, satu sudut teras, satu panen yang bisa dibagi.
+              </p>
+              <div class="slide-btns">
+                <a href="#programs" class="btn-hp">Lihat program</a>
+                <a href="#kontak" class="btn-hg">Konsultasi</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide-counter" aria-hidden="true"><b>04</b><small>Buah</small></div>
+      </div>
+
+      <!-- Strip ekosistem terpadu di atas horizon foto -->
+      <div class="hero-strip">
+        <div class="container hero-strip-inner">
+          <span class="hero-strip-label">Ekosistem halaman</span>
+          <ul class="hero-strip-list">
+            <li>Aquaponik</li>
+            <li>Kolam Ikan</li>
+            <li>Ayam Kampung</li>
+            <li>Maggot BSF</li>
+            <li>Herbal Teras</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero-controls">
+        <div class="container hero-controls-inner">
+          <div class="hero-dots" id="heroDots"></div>
+          <div class="hero-actions">
+            <button class="hero-nav hero-prev" id="heroPrev" type="button" aria-label="Slide sebelumnya">&#10094;</button>
+            <button class="hero-nav hero-next" id="heroNext" type="button" aria-label="Slide berikutnya">&#10095;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-progress" id="heroProgress" aria-hidden="true"></div>
+
+    </section>
+
+
+    <!-- ============================================================
+         TENTANG
+    ============================================================ -->
+    <section class="about" id="tentang">
+      <div class="container">
+        <div class="about-grid">
+
+          <figure class="about-visual reveal">
+            <div class="about-img">
+              <img
+                src="assets/WhatsApp Image 2026-05-26 at 19.31.34.jpeg"
+                alt="Tiga orang mengangkat nampan bibit kangkung di halaman rumah"
+                width="1280" height="720" loading="lazy">
+            </div>
+            <figcaption class="about-caption">
+              <b>Catatan lapangan</b>
+              Memindahkan bibit kangkung dari persemaian, ditemani dua kru termuda.
+            </figcaption>
+          </figure>
+
+          <div class="about-body reveal d2">
+            <div class="sec-eyebrow"><span class="num">01</span> Tentang</div>
+            <h2 class="sec-title">Rumah sebagai<br>lahan <em>produktif</em></h2>
+            <p class="sec-desc">
+              Dins Project berjalan dari halaman belakang di Subang. Bedeng aquaponik,
+              kolam ikan, dan kandang ayam disusun agar sisa dari satu bagian menjadi
+              bahan bagi bagian lain.
+            </p>
+
+            <div class="about-values">
+
+              <div class="aval">
+                <span class="aval-num">01</span>
+                <div>
+                  <h3>Siklus terpadu</h3>
+                  <p>Air kolam membawa nutrisi ke bedeng tanam, lalu kembali ke kolam dalam keadaan lebih bersih.</p>
+                </div>
+              </div>
+
+              <div class="aval">
+                <span class="aval-num">02</span>
+                <div>
+                  <h3>Air berputar</h3>
+                  <p>Sirkulasi tertutup membuat air dipakai ulang, bukan dibuang setiap kali selesai satu siklus.</p>
+                </div>
+              </div>
+
+              <div class="aval">
+                <span class="aval-num">03</span>
+                <div>
+                  <h3>Tanpa pestisida sintetis</h3>
+                  <p>Perawatan mengandalkan bedeng yang bersih, tanaman yang cocok, dan pemantauan rutin.</p>
+                </div>
+              </div>
+
+              <div class="aval">
+                <span class="aval-num">04</span>
+                <div>
+                  <h3>Catatan terbuka</h3>
+                  <p>Yang berhasil dan yang gagal sama-sama dicatat, supaya bisa dicoba di rumah lain.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         PROGRAM
+         Kartu dirender dari array PROGRAMS di script.js
+    ============================================================ -->
+    <section class="programs on-dark" id="programs">
+      <div class="container">
+
+        <div class="progs-hdr reveal">
+          <div>
+            <div class="sec-eyebrow"><span class="num">02</span> Program</div>
+            <h2 class="sec-title">Satu halaman,<br><em>tiga</em> sumber pangan</h2>
+          </div>
+          <p class="sec-desc">
+            Aquaponik, kolam ikan, dan kandang ayam dijalankan berdampingan.
+            Buka kartu untuk membaca catatan dan melihat fotonya.
+          </p>
+        </div>
+
+        <div class="progs-grid" id="progsGrid"></div>
+
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         CARA MEMULAI (Editorial index list)
+    ============================================================ -->
+    <section class="steps" id="cara-mulai">
+      <div class="container">
+        <div class="steps-layout">
+
+          <div class="steps-hdr reveal">
+            <div class="sec-eyebrow"><span class="num">03</span> Cara mulai</div>
+            <h2 class="sec-title">Mulai dari<br>satu <em>bedeng</em></h2>
+            <p class="sec-desc">
+              Tidak perlu langsung lengkap. Urutan ini yang kami pakai sendiri,
+              dari mengamati halaman sampai mencatat hasil.
+            </p>
+          </div>
+
+          <ol class="steps-list">
+
+            <li class="step reveal d1">
+              <span class="step-num">01</span>
+              <div class="step-content">
+                <h3>Amati halaman</h3>
+                <p>Catat arah matahari pagi dan sore, lalu tandai sudut yang paling lama terkena sinar.</p>
+              </div>
+            </li>
+
+            <li class="step reveal d2">
+              <span class="step-num">02</span>
+              <div class="step-content">
+                <h3>Pilih satu sistem</h3>
+                <p>Aquaponik, herbal, atau ayam. Satu dulu sampai ritmenya terbiasa.</p>
+              </div>
+            </li>
+
+            <li class="step reveal d3">
+              <span class="step-num">03</span>
+              <div class="step-content">
+                <h3>Susun alurnya</h3>
+                <p>Hubungkan air, pakan, dan limbah agar tidak ada yang benar-benar terbuang.</p>
+              </div>
+            </li>
+
+            <li class="step reveal d4">
+              <span class="step-num">04</span>
+              <div class="step-content">
+                <h3>Catat dan koreksi</h3>
+                <p>Timbang panen, catat pakan, lalu bandingkan hasil antar siklus.</p>
+              </div>
+            </li>
+
+            <li class="step reveal d5">
+              <span class="step-num">05</span>
+              <div class="step-content">
+                <h3>Bagikan</h3>
+                <p>Tulis apa yang berhasil dan gagal supaya tetangga tidak mengulang kesalahan yang sama.</p>
+              </div>
+            </li>
+
+          </ol>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         TIPS
+    ============================================================ -->
+    <section class="tips" id="tips">
+      <div class="container">
+        <div class="tips-grid">
+
+          <div>
+            <div class="reveal">
+              <div class="sec-eyebrow"><span class="num">04</span> Tips</div>
+              <h2 class="sec-title">Catatan dari<br><em>bedeng</em></h2>
+              <p class="sec-desc tips-intro">
+                Hal kecil yang kami pelajari sambil jalan, bukan angka hasil uji coba.
+              </p>
+            </div>
+
+            <div class="tips-cards">
+
+              <div class="tcard reveal d1">
+                <span class="tcard-num">01</span>
+                <div>
+                  <h3>Sinar pagi lebih stabil</h3>
+                  <p>Ukur dulu berapa jam sinar langsung masuk ke calon lokasi tanam. Sudut yang teduh sepanjang pagi biasanya kurang cocok untuk sayur buah.</p>
+                </div>
+              </div>
+
+              <div class="tcard reveal d2">
+                <span class="tcard-num">02</span>
+                <div>
+                  <h3>Jaga rasio ikan dan air</h3>
+                  <p>Mulai dari satu ikan per sepuluh liter air, lalu sesuaikan setelah kualitas air terbaca stabil.</p>
+                </div>
+              </div>
+
+              <div class="tcard reveal d3">
+                <span class="tcard-num">03</span>
+                <div>
+                  <h3>Maggot untuk pakan tambahan</h3>
+                  <p>Larva BSF mengurai sisa dapur dan menjadi pakan tambahan untuk ikan serta ayam. Kandang maggot dijauhkan dari ruang makan.</p>
+                </div>
+              </div>
+
+              <div class="tcard reveal d4">
+                <span class="tcard-num">04</span>
+                <div>
+                  <h3>Herbal dulu</h3>
+                  <p>Mint dan kemangi cepat memberi hasil. Petik daunnya, tanaman tetap tumbuh dan bisa dipanen lagi.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <aside class="tips-aside" aria-label="Kutipan dan catatan singkat">
+
+            <blockquote class="tquote reveal on-dark">
+              <p>&ldquo;Setiap benih yang kita tanam bukan hanya makanan. Ia investasi kesehatan, kemandirian, dan warisan untuk generasi berikutnya.&rdquo;</p>
+              <cite>Dins Project, Subang</cite>
+            </blockquote>
+
+            <div class="stat-card reveal d1">
+              <div class="stat-num">Lahan</div>
+              <p class="stat-lbl">Aquaponik dasar bisa dimulai dari sudut teras atau halaman belakang, tanpa menggali tanah.</p>
+            </div>
+
+            <div class="stat-card reveal d2">
+              <div class="stat-num">Air</div>
+              <p class="stat-lbl">Air kolam mengalir ke bedeng tanam, disaring akar, lalu kembali ke kolam.</p>
+            </div>
+
+            <div class="stat-card reveal d3">
+              <div class="stat-num">Panen</div>
+              <p class="stat-lbl">Selada hidroponik umumnya siap dipanen sekitar sebulan setelah tanam.</p>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         KONTAK
+    ============================================================ -->
+    <section class="contact" id="kontak">
+      <div class="container">
+        <div class="contact-grid">
+
+          <div class="reveal">
+            <div class="sec-eyebrow"><span class="num">05</span> Kontak</div>
+            <h2 class="sec-title">Ada pertanyaan?<br><em>Mari bicara.</em></h2>
+            <p class="sec-desc">
+              Kami senang bertukar pengalaman dengan yang baru mulai.
+              Tulis lewat formulir, atau email langsung.
+            </p>
+
+            <div class="contact-list">
+
+              <div class="citem">
+                <h3>Email</h3>
+                <p>thedinsmeal@gmail.com</p>
+              </div>
+
+              <div class="citem">
+                <h3>Lokasi</h3>
+                <p>Subang, Jawa Barat, Indonesia</p>
+              </div>
+
+              <div class="citem">
+                <h3>Jam aktif</h3>
+                <p>Senin sampai Sabtu, 08.00 sampai 17.00 WIB</p>
+              </div>
+
+            </div>
+
+            <a class="btn-line" href="mailto:thedinsmeal@gmail.com">Tulis email langsung</a>
+          </div>
+
+          <div class="form-box reveal d2">
+            <h3 class="form-title">Kirim pesan</h3>
+
+            <form id="cForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fName">Nama lengkap <span class="req">*</span></label>
+                  <input type="text" id="fName" name="name" placeholder="Nama lengkapmu"
+                         autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                  <label for="fEmail">Email <span class="req">*</span></label>
+                  <input type="email" id="fEmail" name="email" placeholder="email@example.com"
+                         autocomplete="email" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fTopic">Topik</label>
+                  <select id="fTopic" name="topic">
+                    <option value="">Pilih topik...</option>
+                    <option>Aquaponik</option>
+                    <option>Budidaya ikan</option>
+                    <option>Peternakan ayam</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="fPhone">Nomor WhatsApp <span class="optional">(opsional)</span></label>
+                  <input type="tel" id="fPhone" name="whatsapp" placeholder="08xxxxxxxxxx"
+                         autocomplete="tel">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fMessage">Pesan <span class="req">*</span></label>
+                <textarea id="fMessage" name="message" placeholder="Tulis pesanmu di sini..." required></textarea>
+              </div>
+
+              <div class="form-error" id="formError" role="alert" hidden></div>
+
+              <button type="submit" class="btn-send" id="sendBtn">
+                <span>Kirim pesan</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/>
+                </svg>
+              </button>
+            </form>
+
+            <div class="form-ok" id="formOk" role="status" aria-live="polite">
+              <h3>Pesan terkirim.</h3>
+              <p>Terima kasih. Kami balas lewat email dalam 1x24 jam.</p>
+              <button id="resetBtn" type="button">Kirim pesan lain</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer on-dark">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <h3>Dins Project</h3>
+          <p>Edu-farming rumahan dari Subang. Aquaponik, ikan, ayam, dan catatan kecil di antaranya.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Program</h4>
+          <ul id="footerList"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Informasi</h4>
+          <ul>
+            <li><a href="#tentang">Tentang kami</a></li>
+            <li><a href="#cara-mulai">Cara mulai</a></li>
+            <li><a href="#tips">Tips dan trik</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bot">
+        <p>&copy; 2026 Dins Project. Dibuat dan dirawat dari Subang.</p>
+        <span>Subang, Jawa Barat</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Kembali ke atas">&uarr;</button>
+
+
+  <!-- ============================================================
+       MODAL DETAIL PROGRAM
+  ============================================================ -->
+  <div class="modal-wrap" id="modalWrap">
+    <div class="modal-box" role="dialog" aria-modal="true"
+         aria-labelledby="modalTitle" aria-describedby="modalDesc">
+
+      <div class="modal-img-wrap">
+        <img src="" alt="" id="modalImg" width="1200" height="800">
+        <button class="modal-close-btn" id="modalClose" type="button" aria-label="Tutup detail">&#10005;</button>
+      </div>
+
+      <div class="modal-body">
+        <h2 id="modalTitle"></h2>
+        <p class="mdesc" id="modalDesc"></p>
+
+        <div class="modal-tips" id="modalTips"></div>
+
+        <div class="mgallery" id="mgallery">
+          <h3>
+            Galeri foto
+            <span class="hint">(klik untuk perbesar)</span>
+          </h3>
+          <div class="mgallery-grid" id="mgalGrid"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       LIGHTBOX
+  ============================================================ -->
+  <div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Galeri foto">
+    <button class="lbox-close" id="lboxClose" type="button" aria-label="Tutup galeri">&#10005;</button>
+    <button class="lbox-nav lbox-prev" id="lboxPrev" type="button" aria-label="Foto sebelumnya">&#10094;</button>
+    <button class="lbox-nav lbox-next" id="lboxNext" type="button" aria-label="Foto berikutnya">&#10095;</button>
+    <div class="lbox-img-wrap">
+      <img src="" alt="" id="lboxImg" width="1200" height="800">
+    </div>
+    <div class="lbox-info">
+      <div class="lbox-cap" id="lboxCap"></div>
+      <div class="lbox-count" id="lboxCount"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+      .slide-eyebrow, .slide-title, .slide-desc, .slide-btns { opacity: 1; }
+    </style>
+  </noscript>
+
+</body>
+</html>

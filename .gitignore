@@ -1,0 +1,6 @@
+# Folder konfigurasi pribadi
+.agents/
+.opencode/
+
+# Folder backup (jika tidak ingin di-upload)
+backup/
